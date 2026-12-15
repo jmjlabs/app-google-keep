@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>app-google-keep | @jmjlabs Fast Capture &amp; Checklist Workspace</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="badge">jmjlabs</span>
+        <h1>app-google-keep</h1>
+      </div>
+
+      <div class="search-wrap">
+        <input id="search-input" type="search" placeholder="Search notes, #labels, or checklist items (/)" aria-label="Search Notes" />
+      </div>
+
+      <div class="toolbar-actions">
+        <button id="undo-btn" type="button" class="btn-outline" disabled>Undo</button>
+        <button id="redo-btn" type="button" class="btn-outline" disabled>Redo</button>
+        <button id="export-btn" type="button" class="btn-outline">Export JSON</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar">
+        <nav class="nav-group" id="view-nav">
+          <button type="button" class="nav-item active" data-view="active">Notes</button>
+          <button type="button" class="nav-item" data-view="reminders">Reminders</button>
+          <button type="button" class="nav-item" data-view="archived">Archive</button>
+          <button type="button" class="nav-item" data-view="trashed">Trash</button>
+        </nav>
+
+        <div class="sidebar-section">
+          <div class="section-label">LABELS</div>
+          <div id="labels-nav" class="nav-group"></div>
+        </div>
+      </aside>
+
+      <main class="board">
+        <section class="composer" id="composer-card">
+          <form id="composer-form">
+            <div class="composer-head">
+              <input id="comp-title" type="text" placeholder="Title (supports #tags)" />
+              <button type="button" id="comp-kind-btn" class="btn-outline">Mode: Text</button>
+            </div>
+            <textarea id="comp-body" rows="3" placeholder="Take a note... (or switch to Checklist mode for line items)"></textarea>
+            <div class="composer-foot">
+              <div class="swatch-bar" id="comp-swatches">
+                <button type="button" class="swatch active" data-color="paper" title="Paper"></button>
+                <button type="button" class="swatch" data-color="sage" title="Sage"></button>
+                <button type="button" class="swatch" data-color="sand" title="Sand"></button>
+                <button type="button" class="swatch" data-color="clay" title="Clay"></button>
+                <button type="button" class="swatch" data-color="slate" title="Slate"></button>
+                <button type="button" class="swatch" data-color="mist" title="Mist"></button>
+              </div>
+              <div class="composer-controls">
+                <label class="pin-check">
+                  <input id="comp-pin" type="checkbox" /> Pin
+                </label>
+                <input id="comp-reminder" type="date" aria-label="Reminder Date" />
+                <button type="submit" class="btn-primary">Capture</button>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <div id="trash-bar" class="trash-banner" style="display:none">
+          <span>Notes in Trash are automatically purged after 7 days.</span>
+          <button id="empty-trash-btn" type="button" class="btn-outline">Empty Trash Now</button>
+        </div>
+
+        <section id="pinned-section" style="display:none">
+          <div class="section-label">PINNED</div>
+          <div id="pinned-grid" class="masonry-grid"></div>
+        </section>
+
+        <section id="others-section">
+          <div id="others-label" class="section-label" style="display:none">OTHERS</div>
+          <div id="others-grid" class="masonry-grid"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

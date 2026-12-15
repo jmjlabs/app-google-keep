@@ -1,0 +1,17 @@
+{
+  "name": "@jmjlabs/app-google-keep",
+  "version": "1.0.0",
+  "description": "Fast-capture card & checklist workspace engine featuring dual text/checklist modalities, inverted-index search, hashtag label extraction, pin/archive/trash lifecycles, and reversible action history.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "bun run scripts/build.ts",
+    "test": "bun test",
+    "typecheck": "bunx tsc --noEmit",
+    "lint": "bunx tsc --noEmit"
+  },
+  "devDependencies": {
+    "bun-types": "^1.2.0",
+    "typescript": "^5.7.0"
+  }
+}
